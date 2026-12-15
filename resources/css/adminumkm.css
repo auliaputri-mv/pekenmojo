@@ -1,0 +1,198 @@
+
+/* =========================
+   ADMIN DATA UMKM
+========================= */
+
+.umkm-page {
+    color: #30251d;
+}
+
+/* HEADER */
+
+.umkm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 36px;
+}
+
+.umkm-breadcrumb {
+    color: #a28d78;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.umkm-header h1 {
+    font-size: 38px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.umkm-header p {
+    color: #9b8977;
+    font-size: 17px;
+    margin: 0;
+}
+
+/* BUTTON TAMBAH */
+
+.umkm-add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #30251d;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 10px 4px;
+}
+
+.umkm-add-btn:hover {
+    color: #9b7048;
+}
+
+/* CARD TABEL */
+
+.umkm-table-card {
+    background: #fffaf2;
+    border: 1px solid #eadfce;
+    border-radius: 26px;
+    padding: 32px;
+}
+
+.umkm-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.umkm-card-heading h3 {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.umkm-card-heading span {
+    font-size: 18px;
+    color: #30251d;
+}
+
+/* TABLE */
+
+.umkm-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.umkm-table thead {
+    background: #f1e7d6;
+}
+
+.umkm-table th {
+    padding: 21px 18px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.umkm-table td {
+    padding: 22px 18px;
+    border-bottom: 1px solid #e9dece;
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+/* FOTO */
+
+.umkm-table-image {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* STATUS */
+
+.umkm-status {
+    display: inline-block;
+    font-size: 14px;
+}
+
+.umkm-status.active {
+    color: #42764b;
+}
+
+.umkm-status.inactive {
+    color: #9a766c;
+}
+
+/* TOMBOL AKSI */
+
+.umkm-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.umkm-actions form {
+    margin: 0;
+}
+
+.umkm-action-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: #f0e5d2;
+    color: #795b3f;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.umkm-action-btn:hover {
+    background: #e5d5bd;
+    color: #49321f;
+}
+
+.umkm-action-btn.delete {
+    color: #b76b5c;
+}
+
+/* DATA KOSONG */
+
+.umkm-empty {
+    text-align: center;
+    padding: 35px !important;
+    color: #998875;
+}
+
+/* PAGINATION */
+
+.umkm-pagination {
+    margin-top: 24px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .umkm-header {
+        flex-direction: column;
+    }
+
+    .umkm-header h1 {
+        font-size: 29px;
+    }
+
+    .umkm-table-card {
+        padding: 20px;
+    }
+}

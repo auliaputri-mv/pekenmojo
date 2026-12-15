@@ -1,0 +1,463 @@
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 4%;
+    min-height: 65px;
+    background: #fff;
+    position: relative;
+    z-index: 1000;
+}
+
+/* =====================================
+   LOGO
+===================================== */
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    min-width: 150px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand img.logoo-teks {
+    width: 110px;
+    height: auto;
+    max-height: 40px;
+    object-fit: contain;
+}
+
+/* Ukuran ikon logo */
+.brand img.logoo-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.logoo {
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.logoo-logo {
+    height: 48px;
+}
+
+.logoo-teks {
+    height: 85px;
+    width: auto;
+    object-fit: contain;
+    transition: opacity .3s ease;
+}
+/* =====================================
+   MENU TENGAH
+===================================== */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 27px;
+}
+
+.nav-menu > a,
+.nav-menu .dropdown-toggle {
+    color: #222;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.nav-menu > a:hover,
+.nav-menu > a.active,
+.nav-menu .dropdown-toggle:hover {
+    color: #405b3d;
+}
+
+/* =====================================
+   DROPDOWN
+===================================== */
+
+.nav-menu .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-menu .dropdown-toggle::after {
+    display: none;
+}
+
+.nav-menu .dropdown-menu {
+    margin-top: 12px;
+    border: none;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 5px 20px #0002;
+}
+
+.nav-menu .dropdown-item {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: 7px;
+}
+
+.nav-menu .dropdown-item:hover {
+    background: #f3eee5;
+    color: #405b3d;
+}
+
+/* =====================================
+   BAGIAN KANAN
+===================================== */
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    min-width: 170px;
+}
+
+/* =====================================
+   SEARCH - DEFAULT KECIL
+===================================== */
+
+.search-form {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0;
+
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    margin-right: -10px;
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 50px;
+
+    overflow: hidden;
+    transition:
+        width .35s ease,
+        background .3s ease,
+        border .3s ease;
+}
+
+/* INPUT DEFAULT TERSEMBUNYI */
+
+.search-form input {
+    width: 0;
+    min-width: 0;
+    opacity: 0;
+
+    padding: 0;
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: #222;
+
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+
+    transition: .3s ease;
+}
+
+.search-form input::placeholder {
+    color: #777;
+}
+
+/* TOMBOL SEARCH */
+
+.search-form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #222;
+
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.search-form button:hover {
+    color: #405b3d;
+}
+
+/* SEARCH SAAT DIKLIK */
+
+.search-form.active {
+    width: 190px;
+    padding-left: 10px;
+
+    background: #f4f0e8;
+    border-color: #ddd5c8;
+}
+
+.search-form.active input {
+    width: 100%;
+    opacity: 1;
+    padding: 0 5px;
+}
+
+/* =====================================
+   LOGIN
+===================================== */
+
+.login-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #405b3d;
+    color: white;
+
+    min-width: 70px;
+    padding: 7px 18px;
+
+    border: none;
+    border-radius: 30px;
+
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: .3s ease;
+}
+
+.login-button:hover {
+    background: #293f29;
+    color: white;
+}
+
+/* =====================================
+   USER PROFILE
+===================================== */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    border: none;
+    background: transparent;
+    color: #51321f;
+
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.user-profile::after {
+    display: none;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #405b3d;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-dropdown .dropdown-menu {
+    margin-top: 12px;
+    border: none;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 5px 20px #0002;
+}
+
+.user-dropdown .dropdown-item {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: 7px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 992px) {
+    .navbar {
+        padding: 10px 3%;
+    }
+
+    .nav-menu {
+        gap: 15px;
+    }
+
+    .nav-left,
+    .nav-right {
+        min-width: auto;
+    }
+
+    .nav-right {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav-menu {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .nav-right {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 9px 4%;
+    }
+
+    .brand img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .nav-menu {
+        gap: 13px;
+    }
+
+    .nav-menu > a,
+    .nav-menu .dropdown-toggle {
+        font-size: 11px;
+    }
+
+    .search-form.active {
+        width: 155px;
+    }
+
+    .user-profile span {
+        display: none;
+    }
+}
+/* Sembunyikan teks logo saat navbar scroll */
+.navbar.scrolled .logoo-teks {
+    display: none;
+}
+
+/* =====================================
+   SEARCH NAVBAR
+===================================== */
+
+.search-form {
+    display: flex;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    margin-right: -10px;
+    padding: 0;
+    overflow: hidden;
+
+    border: 1px solid transparent;
+    border-radius: 50px;
+    background: transparent;
+
+    transition: width .35s ease, background .3s ease;
+}
+
+.search-form input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    opacity: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+
+    transition: opacity .3s ease;
+}
+
+.search-form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+    color: #51321f;
+
+    cursor: pointer;
+}
+
+.search-form .search-toggle {
+    display: flex;
+}
+
+.search-form .search-submit {
+    display: none;
+}
+
+/* Saat dibuka */
+.search-form.active {
+    width: 210px;
+    padding-left: 10px;
+    border-color: #ddd5c8;
+    background: #f4f0e8;
+}
+
+.search-form.active input {
+    opacity: 1;
+}
+
+.search-form.active .search-submit {
+    display: flex;
+}

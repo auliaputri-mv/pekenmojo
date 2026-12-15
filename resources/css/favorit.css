@@ -1,0 +1,297 @@
+
+/* =====================================
+   PEKEN MOJO - PRODUK FAVORIT
+===================================== */
+
+.favorite-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 100px 5%;
+    background: #eae6df;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* HEADER */
+/* TOMBOL KEMBALI */
+
+.favorite-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 28px;
+    color: #52634d;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.favorite-back i {
+    font-size: 13px;
+}
+
+.favorite-back:hover {
+    color: #263e2a;
+    transform: translateX(-4px);
+}
+.favorite-heading {
+    margin-bottom: 35px;
+}
+
+.favorite-heading .section-label {
+    color: #82916f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.favorite-heading h1 {
+    color: #304832;
+    font-size: 34px;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.favorite-heading p {
+    color: #88877e;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* GRID PRODUK */
+
+.favorite-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* CARD */
+
+.favorite-card {
+    min-width: 0;
+    background: #fffdf9;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(48, 55, 40, 0.06);
+    transition: 0.3s ease;
+}
+
+.favorite-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(48, 55, 40, 0.12);
+}
+
+/* GAMBAR */
+
+.favorite-image {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background: #f1eee7;
+    overflow: hidden;
+}
+
+.favorite-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.favorite-card:hover .favorite-image img {
+    transform: scale(1.05);
+}
+
+/* TOMBOL HAPUS FAVORIT */
+
+.favorite-remove {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #fffdf9;
+    color: #bd5a50;
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
+    transition: 0.25s ease;
+}
+
+.favorite-remove:hover {
+    background: #bd5a50;
+    color: white;
+    transform: scale(1.08);
+}
+
+/* INFORMASI PRODUK */
+
+.favorite-info {
+    padding: 18px;
+}
+
+.favorite-info h3 {
+    color: #344a36;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 7px;
+    line-height: 1.4;
+}
+
+.favorite-info p {
+    color: #99958c;
+    font-size: 12px;
+    margin: 0 0 12px;
+}
+
+.favorite-info > strong {
+    display: block;
+    color: #476342;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+/* LINK DETAIL */
+
+.favorite-info > a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 11px 15px;
+    background: #36543a;
+    color: white;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.favorite-info > a:hover {
+    background: #263e2a;
+}
+
+/* EMPTY STATE */
+
+.favorite-empty {
+    min-height: 350px;
+    padding: 45px 20px;
+    background: #fffdf9;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(48, 55, 40, 0.05);
+}
+
+.favorite-empty > i {
+    font-size: 55px;
+    color: #b7c2ad;
+    margin-bottom: 20px;
+}
+
+.favorite-empty h3 {
+    color: #344a36;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.favorite-empty p {
+    color: #929087;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.favorite-empty a {
+    padding: 12px 25px;
+    background: #36543a;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.favorite-empty a:hover {
+    background: #263e2a;
+}
+
+/* PAGINATION */
+
+.favorite-pagination {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+}
+
+.favorite-pagination nav {
+    display: flex;
+    justify-content: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .favorite-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .favorite-page {
+        padding: 35px 4%;
+    }
+
+    .favorite-heading h1 {
+        font-size: 28px;
+    }
+
+    .favorite-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .favorite-image {
+        height: 180px;
+    }
+
+    .favorite-info {
+        padding: 14px;
+    }
+
+    .favorite-info h3 {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    .favorite-grid {
+        gap: 10px;
+    }
+
+    .favorite-image {
+        height: 145px;
+    }
+
+    .favorite-info {
+        padding: 11px;
+    }
+
+    .favorite-info > strong {
+        font-size: 15px;
+    }
+}

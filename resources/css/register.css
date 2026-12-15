@@ -1,0 +1,479 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Reem+Kufi+Fun:wght@400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: #1e1e1e;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    color: #38332f;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 840px;
+    background: #fff;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+/* BRAND PANEL */
+
+.brand-panel {
+    background: #f5f1e7;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 65px 55px;
+    overflow: hidden;
+}
+
+.brand-panel::after {
+    content: '';
+    position: absolute;
+    top: -5%;
+    right: -100px;
+    width: 150px;
+    height: 110%;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.brand-logo {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+    gap: 5px;
+}
+
+.brand-logo img:first-child {
+    width: 9rem;
+    height: 9rem;
+    object-fit: contain;
+}
+
+.brand-logo img:last-child {
+    width: 13rem;
+    max-height: 6rem;
+    object-fit: contain;
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+    margin-top: 6rem;
+}
+
+.brand-content h2 {
+    font-size: 28px;
+    line-height: 1.4;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.brand-content p {
+    font-family: 'Reem Kufi Fun', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #777066;
+    max-width: 330px;
+}
+
+.back-home {
+    position: absolute;
+    bottom: 12.5rem;
+    left: 55px;
+    z-index: 3;
+    text-decoration: none;
+    color: #36543a;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.back-home span {
+    margin-left: 5px;
+}
+.back-home:hover {
+    text-decoration: underline;
+}
+
+/* FORM PANEL */
+
+.form-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 70px;
+    background: #fff;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 460px;
+}
+
+.form-header {
+    margin-bottom: 25px;
+}
+
+.form-header h2 {
+    font-size: 27px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.form-header p {
+    font-size: 13px;
+    color: #99918a;
+}
+
+/* INPUT */
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 43px;
+    padding: 0 15px;
+    border: 1px solid #e5e1d9;
+    border-radius: 11px;
+    background: #faf9f5;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    color: #38332f;
+    transition: .3s;
+}
+
+.form-group input:focus {
+    border-color: #36543a;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(54, 84, 58, .08);
+}
+
+.form-group input::placeholder {
+    color: #aaa49b;
+    font-size: 11px;
+}
+
+/* PASSWORD */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 95px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #36543a;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.password-requirements.hidden {
+    display: none;
+}
+.password-requirements {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.password-requirements p {
+    font-size: 11px;
+    color: #999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    transition: .2s ease;
+}
+
+.check-icon {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.password-requirements p.valid {
+    color: #36543a;
+}
+
+.password-requirements p.valid .check-icon {
+    color: #36543a;
+}
+
+/* TERMS */
+
+.terms-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 18px 0 22px;
+}
+
+.terms-group input {
+    margin-top: 3px;
+    accent-color: #36543a;
+    cursor: pointer;
+}
+
+.terms-group label {
+    font-size: 10px;
+    line-height: 1.6;
+    color: #777;
+}
+
+.terms-group a {
+    color: #36543a;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* BUTTON */
+
+.btn-primary {
+    width: 100%;
+    height: 45px;
+    background: #36543a;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-primary:hover {
+    background: #263e2a;
+    transform: translateY(-2px);
+}
+
+/* DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0 15px;
+}
+
+.divider span {
+    color: #999;
+    font-size: 10px;
+}
+
+/* GOOGLE */
+
+.google-button {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #e5e1d9;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #38332f;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.google-button:hover {
+    background: #faf9f5;
+    border-color: #36543a;
+}
+
+.google-button img {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+}
+
+/* FOOTER */
+
+.form-footer {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.form-footer p {
+    font-size: 11px;
+    color: #777;
+    margin-bottom: 8px;
+}
+
+.btn-small {
+    display: inline-block;
+    min-width: 110px;
+    padding: 8px 25px;
+    border-radius: 30px;
+    background: #36543a;
+    color: #fff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.btn-small:hover {
+    background: #263e2a;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .auth-container {
+        grid-template-columns: 0.8fr 1.2fr;
+    }
+
+    .brand-panel {
+        padding: 40px 30px;
+    }
+
+    .form-panel {
+        padding: 45px 35px;
+    }
+
+    .back-home {
+        left: 30px;
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 15px;
+        background: #f5f1e7;
+    }
+
+    .auth-container {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .brand-panel {
+        min-height: 240px;
+        padding: 25px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .brand-panel::after {
+        display: none;
+    }
+
+    .brand-logo {
+        position: static;
+        gap: 5px;
+    }
+
+    .brand-logo img:first-child {
+        width: 65px;
+        height: 65px;
+    }
+
+    .brand-logo img:last-child {
+        width: 145px;
+    }
+
+    .brand-content {
+        display: none;
+    }
+
+    .back-home {
+        position: static;
+        margin-top: 20px;
+    }
+
+    .form-panel {
+        padding: 35px 25px;
+    }
+
+    .form-header h2 {
+        font-size: 24px;
+    }
+
+    .form-footer {
+        margin-top: 15px;
+    }
+}
+
+/* =================================
+   AUTH PAGE SLIDE TRANSITION
+================================= */
+
+html,
+body {
+    overflow-x: hidden;
+}
+
+.auth-container {
+    will-change: transform;
+}
+
+/* =================================
+   AUTH PARALLAX
+================================= */
+
+.brand-panel,
+.form-panel {
+    will-change: transform;
+}
+
+.brand-logo,
+.brand-content,
+.back-home,
+.form-wrapper {
+    will-change: transform;
+}
+
+/* Menghindari efek hover mengganggu parallax */
+@media (prefers-reduced-motion: reduce) {
+    .brand-panel,
+    .form-panel,
+    .brand-logo,
+    .brand-content,
+    .back-home,
+    .form-wrapper {
+        will-change: auto;
+    }
+}

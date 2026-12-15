@@ -1,0 +1,87 @@
+#page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5f3ed;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .5s ease, visibility .5s ease;
+}
+
+#page-loader.loader-hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none;
+}
+
+.loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.loader-content img {
+    width: 130px;
+    height: auto;
+}
+
+.loader-content p {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    color: #53694e;
+    letter-spacing: 1px;
+}
+
+/* LOADER PUNYAMU */
+.loader {
+    width: 25px;
+    height: 50px;
+    display: grid;
+    color: #53694e;
+    background:
+        linear-gradient(currentColor 0 0) top/100% 2px,
+        radial-gradient(farthest-side at top, #0000 calc(100% - 2px),currentColor calc(100% - 1px),#0000) top,
+        linear-gradient(currentColor 0 0) bottom/100% 2px,
+        radial-gradient(farthest-side at bottom, #0000 calc(100% - 2px),currentColor calc(100% - 1px),#0000) bottom;
+    background-size: 100% 1px,100% 50%;
+    background-repeat: no-repeat;
+    animation: l18 4s infinite linear;
+}
+
+.loader::before,
+.loader::after {
+    content: "";
+    grid-area: 1/1;
+    background: inherit;
+    border: inherit;
+    animation: inherit;
+}
+
+.loader::after {
+    animation-duration: 2s;
+}
+
+#loading-status {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    color: #53694e;
+    letter-spacing: 1px;
+    transition: opacity .3s ease;
+}
+@keyframes l18 {
+    100% {
+        transform: rotate(1turn);
+    }
+}
+.page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #f5f1e7;
+    pointer-events: none;
+    transform: translateX(100%);
+}

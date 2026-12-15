@@ -1,0 +1,978 @@
+.umkm-hero {
+    position: relative;
+    width: 94%;
+    height: 390px;
+
+    /* Jarak dari navbar */
+    margin: 100px auto 40px;
+
+    background-image: url('/images/pelaku.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+
+.hero-category {
+    position: absolute;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 142px;
+    padding: 15px 25px;
+
+    background: #604334;
+    color: white;
+
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    white-space: nowrap;
+}
+
+/* KULINER - TENGAH ATAS */
+.hero-category.kuliner {
+    top: 9%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* KERAJINAN - KIRI BAWAH */
+.hero-category.kerajinan {
+    bottom: 9%;
+    left: 17%;
+}
+
+/* PERTANIAN - KANAN BAWAH */
+.hero-category.pertanian {
+    bottom: 9%;
+    right: 9%;
+}
+
+/* =========================
+   RESPONSIVE HERO
+========================= */
+
+@media (max-width: 900px) {
+    .umkm-hero {
+        height: 280px;
+        background-position: center;
+    }
+
+    .hero-category {
+        min-width: 115px;
+        padding: 12px 20px;
+        font-size: 13px;
+    }
+
+    .hero-category.kerajinan {
+        left: 8%;
+    }
+
+    .hero-category.pertanian {
+        right: 8%;
+    }
+}
+
+@media (max-width: 500px) {
+    .umkm-hero {
+        width: 92%;
+        height: 210px;
+        margin: 20px auto 30px;
+        border-radius: 16px;
+        background-position: center;
+    }
+
+    .hero-category {
+        min-width: auto;
+        padding: 9px 15px;
+        font-size: 10px;
+    }
+
+    .hero-category.kuliner {
+        top: 8%;
+    }
+
+    .hero-category.kerajinan {
+        bottom: 8%;
+        left: 4%;
+    }
+
+    .hero-category.pertanian {
+        bottom: 8%;
+        right: 4%;
+    }
+}
+
+
+
+/* =========================
+   DAFTAR UMKM
+========================= */
+
+.umkm-list-section {
+    width: 92%;
+    margin: 0 auto;
+    padding-bottom: 60px;
+}
+
+.umkm-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.umkm-heading h2 {
+    font-size: 23px;
+    color: #49372c;
+    font-weight: 700;
+}
+
+.umkm-heading span {
+    font-size: 13px;
+    color: #807166;
+}
+
+
+/* =========================
+   FILTER
+========================= */
+
+.umkm-filter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.umkm-filter input {
+    flex: 1;
+    min-width: 200px;
+    border: none;
+    outline: none;
+    background: white;
+    padding: 13px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-buttons button,
+.umkm-filter select {
+    border: none;
+    background: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #40533c;
+    cursor: pointer;
+}
+
+.filter-buttons button.active,
+.filter-buttons button:hover {
+    background: #40583f;
+    color: white;
+}
+
+
+/* =========================
+   GRID CARD
+========================= */
+
+.umkm-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px 18px;
+}
+
+.umkm-card {
+    background: white;
+    padding: 15px;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.umkm-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.umkm-card img {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.umkm-card-content h3 {
+    font-size: 17px;
+    color: #49372c;
+    margin: 10px 0;
+}
+
+.umkm-location,
+.umkm-product {
+    font-size: 12px;
+    color: #746b61;
+    margin-bottom: 10px;
+}
+
+.umkm-card-content a {
+    display: inline-block;
+    background: #40583f;
+    color: white;
+    text-decoration: none;
+    padding: 10px 17px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.umkm-card-content a:hover {
+    background: #293d2b;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+    .umkm-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .umkm-hero {
+        height: 280px;
+    }
+
+    .umkm-filter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-buttons {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 500px) {
+    .umkm-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .umkm-heading h2 {
+        font-size: 18px;
+    }
+}
+
+
+/* =========================================
+   DETAIL TOKO - PEKEN MOJO
+========================================= */
+
+.umkm-detail-page {
+    --store-brown: #604334;
+    --store-dark: #49372c;
+    --store-green: #40583f;
+    --store-cream: #f7efe3;
+    --store-beige: #eee1d2;
+    --store-muted: #89796a;
+
+    min-height: 100vh;
+    padding: 125px 5% 80px;
+
+    background:
+        linear-gradient(
+            rgba(247, 239, 227, 0.15),
+            rgba(247, 239, 227, 0.15)
+        ),
+        url('/images/home.jpeg');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.store-detail-container {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+
+    padding: 35px;
+
+    background: rgba(247, 239, 227, 0.96);
+
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 24px;
+
+    box-shadow: 0 15px 45px rgba(48, 38, 28, 0.13);
+
+    color: var(--store-dark);
+}
+
+
+/* =========================================
+   HEADER TOKO
+========================================= */
+
+.store-hero {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+
+    padding: 10px 5px 32px;
+
+    border-bottom: 1px solid rgba(96, 67, 52, 0.15);
+}
+
+.store-hero-image {
+    flex-shrink: 0;
+
+    width: 145px;
+    height: 145px;
+
+    overflow: hidden;
+
+    border-radius: 22px;
+
+    background: var(--store-beige);
+
+    border: 4px solid white;
+
+    box-shadow: 0 5px 18px rgba(0,0,0,0.09);
+}
+
+.store-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.store-hero-info {
+    min-width: 0;
+}
+
+.store-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--store-green);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 12px;
+}
+
+.store-hero-info h1 {
+    color: var(--store-dark);
+
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.25;
+
+    margin: 0 0 9px;
+}
+
+.store-owner {
+    color: var(--store-muted);
+    font-size: 14px;
+
+    margin: 0 0 12px;
+}
+
+.store-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 13px;
+
+    background: #e8ddce;
+    border-radius: 30px;
+
+    color: var(--store-brown);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   JUDUL SECTION
+========================================= */
+
+.store-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 17px;
+}
+
+.store-section-heading h2 {
+    margin: 0;
+
+    color: var(--store-dark);
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.store-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    background: #e9ddcc;
+    color: var(--store-brown);
+
+    border-radius: 12px;
+
+    font-size: 15px;
+}
+
+
+/* =========================================
+   DESKRIPSI TOKO
+========================================= */
+
+.store-description {
+    padding: 28px 5px;
+
+    border-bottom: 1px solid rgba(96, 67, 52, 0.15);
+}
+
+.store-description p {
+    max-width: 950px;
+
+    color: #766658;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   INFORMASI TOKO
+========================================= */
+
+.store-information {
+    padding: 28px 5px;
+
+    border-bottom: 1px solid rgba(96, 67, 52, 0.15);
+}
+
+.store-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+.store-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    padding: 20px;
+
+    background: #fffaf3;
+
+    border: 1px solid rgba(96, 67, 52, 0.09);
+    border-radius: 16px;
+
+    min-width: 0;
+
+    transition: 0.25s ease;
+}
+
+.store-info-item:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 7px 18px rgba(70, 48, 34, 0.07);
+}
+
+.store-info-icon {
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 39px;
+    height: 39px;
+
+    border-radius: 12px;
+
+    background: #e9ddcc;
+    color: var(--store-green);
+}
+
+.store-info-item > div:last-child {
+    min-width: 0;
+}
+
+.store-info-item span {
+    display: block;
+
+    color: var(--store-muted);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    margin-bottom: 8px;
+}
+
+.store-info-item p,
+.store-info-item a {
+    display: block;
+
+    color: var(--store-dark);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+    margin: 0 0 5px;
+
+    text-decoration: none;
+}
+
+.store-info-item a {
+    color: var(--store-green);
+    font-weight: 600;
+}
+
+.store-info-item a:hover {
+    color: var(--store-brown);
+}
+
+
+/* =========================================
+   PRODUK TOKO
+========================================= */
+
+.store-products-section {
+    padding: 32px 5px 10px;
+}
+
+.store-products-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 15px;
+
+    margin-bottom: 24px;
+}
+
+.store-products-heading .store-eyebrow {
+    margin-bottom: 7px;
+}
+
+.store-products-heading h2 {
+    color: var(--store-dark);
+
+    font-size: 24px;
+    font-weight: 700;
+
+    margin: 0 0 7px;
+}
+
+.store-products-heading p {
+    color: var(--store-muted);
+
+    font-size: 13px;
+
+    margin: 0;
+}
+
+.store-product-count {
+    flex-shrink: 0;
+
+    padding: 8px 15px;
+
+    border-radius: 30px;
+
+    background: #e9ddcc;
+    color: var(--store-brown);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   GRID PRODUK
+========================================= */
+
+.store-products-grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(215px, 240px)
+    );
+
+    gap: 22px;
+}
+
+
+/* =========================================
+   CARD PRODUK
+========================================= */
+
+.store-product-card {
+    overflow: hidden;
+
+    background: #fffaf3;
+
+    border: 1px solid rgba(96, 67, 52, 0.10);
+    border-radius: 17px;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.store-product-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: 0 12px 25px rgba(70, 48, 34, 0.12);
+}
+
+.store-product-image {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 190px;
+
+    overflow: hidden;
+
+    background: #e9ddcc;
+}
+
+.store-product-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.store-product-card:hover .store-product-image img {
+    transform: scale(1.07);
+}
+
+.store-product-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: rgba(53, 39, 29, 0.45);
+
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+
+    opacity: 0;
+
+    transition: 0.3s ease;
+}
+
+.store-product-card:hover .store-product-overlay {
+    opacity: 1;
+}
+
+.store-product-info {
+    padding: 16px;
+}
+
+.store-product-info h3 {
+    color: var(--store-dark);
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 9px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    min-height: 38px;
+}
+
+.store-product-price {
+    color: #846447;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin: 0 0 15px;
+}
+
+.store-product-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+
+    padding: 11px 15px;
+
+    background: var(--store-brown);
+    color: white;
+
+    border-radius: 30px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.25s ease;
+}
+
+.store-product-button:hover {
+    background: var(--store-green);
+    color: white;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.store-empty-products {
+    grid-column: 1 / -1;
+
+    padding: 55px 20px;
+
+    text-align: center;
+
+    background: #fffaf3;
+
+    border: 1px dashed rgba(96, 67, 52, 0.25);
+    border-radius: 18px;
+}
+
+.store-empty-products > i {
+    color: #a28a70;
+    font-size: 35px;
+
+    margin-bottom: 15px;
+}
+
+.store-empty-products h3 {
+    color: var(--store-dark);
+    font-size: 17px;
+
+    margin-bottom: 8px;
+}
+
+.store-empty-products p {
+    color: var(--store-muted);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .umkm-detail-page {
+        padding: 110px 3% 60px;
+    }
+
+    .store-detail-container {
+        padding: 25px;
+    }
+
+    .store-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .store-products-grid {
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(190px, 1fr)
+        );
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .umkm-detail-page {
+        padding: 100px 14px 40px;
+
+        background-attachment: scroll;
+    }
+
+    .store-detail-container {
+        padding: 19px 15px;
+
+        border-radius: 19px;
+    }
+
+    .store-hero {
+        align-items: flex-start;
+        gap: 16px;
+
+        padding-bottom: 23px;
+    }
+
+    .store-hero-image {
+        width: 95px;
+        height: 95px;
+
+        border-radius: 15px;
+    }
+
+    .store-eyebrow {
+        font-size: 9px;
+        margin-bottom: 7px;
+    }
+
+    .store-hero-info h1 {
+        font-size: 21px;
+    }
+
+    .store-owner {
+        font-size: 11px;
+    }
+
+    .store-location {
+        font-size: 10px;
+        padding: 6px 10px;
+    }
+
+    .store-description,
+    .store-information {
+        padding: 22px 0;
+    }
+
+    .store-section-heading h2 {
+        font-size: 16px;
+    }
+
+    .store-description p {
+        font-size: 12px;
+    }
+
+    .store-info-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .store-info-item {
+        padding: 15px;
+    }
+
+    .store-products-section {
+        padding: 25px 0 5px;
+    }
+
+    .store-products-heading {
+        align-items: flex-start;
+    }
+
+    .store-products-heading h2 {
+        font-size: 19px;
+    }
+
+    .store-products-heading p {
+        font-size: 11px;
+    }
+
+    .store-product-count {
+        font-size: 10px;
+        padding: 7px 10px;
+    }
+
+    .store-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .store-product-image {
+        height: 135px;
+    }
+
+    .store-product-info {
+        padding: 11px;
+    }
+
+    .store-product-info h3 {
+        font-size: 12px;
+        min-height: 32px;
+    }
+
+    .store-product-price {
+        font-size: 11px;
+    }
+
+    .store-product-button {
+        font-size: 10px;
+        padding: 9px 7px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .store-hero-image {
+        width: 75px;
+        height: 75px;
+    }
+
+    .store-hero-info h1 {
+        font-size: 18px;
+    }
+
+    .store-products-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

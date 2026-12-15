@@ -1,0 +1,189 @@
+
+/* =========================
+   ADMIN SUBKATEGORI
+========================= */
+
+.subkategori-page {
+    color: #30251d;
+}
+
+/* HEADER */
+
+.subkategori-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 36px;
+}
+
+.subkategori-breadcrumb {
+    color: #a28d78;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.subkategori-header h1 {
+    font-size: 38px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.subkategori-header p {
+    color: #9b8977;
+    font-size: 17px;
+    margin: 0;
+}
+
+/* BUTTON TAMBAH */
+
+.subkategori-add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #30251d;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 10px 4px;
+}
+
+.subkategori-add-btn:hover {
+    color: #9b7048;
+}
+
+/* CARD */
+
+.subkategori-table-card {
+    background: #fffaf2;
+    border: 1px solid #eadfce;
+    border-radius: 26px;
+    padding: 32px;
+}
+
+.subkategori-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.subkategori-card-heading h3 {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.subkategori-card-heading span {
+    font-size: 18px;
+    color: #30251d;
+}
+
+/* TABLE */
+
+.subkategori-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.subkategori-table thead {
+    background: #f1e7d6;
+}
+
+.subkategori-table th {
+    padding: 21px 18px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.subkategori-table td {
+    padding: 22px 18px;
+    border-bottom: 1px solid #e9dece;
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+/* STATUS */
+
+.subkategori-status {
+    display: inline-block;
+    font-size: 14px;
+}
+
+.subkategori-status.active {
+    color: #42764b;
+}
+
+.subkategori-status.inactive {
+    color: #9a766c;
+}
+
+/* ACTION */
+
+.subkategori-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.subkategori-actions form {
+    margin: 0;
+}
+
+.subkategori-action-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: #f0e5d2;
+    color: #795b3f;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.subkategori-action-btn:hover {
+    background: #e5d5bd;
+    color: #49321f;
+}
+
+.subkategori-action-btn.delete {
+    color: #b76b5c;
+}
+
+/* EMPTY */
+
+.subkategori-empty {
+    text-align: center;
+    padding: 35px !important;
+    color: #998875;
+}
+
+/* PAGINATION */
+
+.subkategori-pagination {
+    margin-top: 24px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .subkategori-header {
+        flex-direction: column;
+    }
+
+    .subkategori-header h1 {
+        font-size: 29px;
+    }
+
+    .subkategori-table-card {
+        padding: 20px;
+    }
+}

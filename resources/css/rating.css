@@ -1,0 +1,365 @@
+
+.rating-page {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 60px 24px 60px;
+    color: #303626;
+    font-family: 'Outfit', sans-serif;
+}
+
+.rating-header {
+    margin-bottom: 30px;
+}
+
+.rating-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #6b7057;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 28px;
+    transition: .2s;
+}
+
+.rating-back:hover {
+    color: #303626;
+    transform: translateX(-3px);
+}
+
+.rating-label {
+    display: block;
+    color: #a17b50;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.rating-header h1 {
+    font-family: 'Days One', sans-serif;
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.rating-header p {
+    color: #888477;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* STATISTIK */
+
+.rating-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.rating-stat-card {
+    background: #fffdf9;
+    border: 1px solid #eee5d8;
+    border-radius: 16px;
+    padding: 23px 25px;
+    box-shadow: 0 5px 18px rgba(48, 54, 38, .04);
+}
+
+.rating-stat-card span {
+    display: block;
+    color: #898477;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.rating-stat-card h2 {
+    color: #303626;
+    font-size: 29px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.rating-stat-card h2 i {
+    color: #d9a441;
+    font-size: 20px;
+}
+
+/* SECTION */
+
+.rating-section {
+    margin-top: 35px;
+}
+
+.rating-section > h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: #303626;
+}
+
+.rating-section > p {
+    color: #938b7d;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* PESANAN MENUNGGU ULASAN */
+
+.rating-pending-card {
+    background: #fffdf9;
+    border: 1px solid #eee5d8;
+    border-radius: 16px;
+    padding: 23px;
+    margin-top: 16px;
+    box-shadow: 0 5px 18px rgba(48, 54, 38, .04);
+}
+
+.rating-order-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #eee8dd;
+}
+
+.rating-order-info strong {
+    color: #303626;
+    font-size: 15px;
+}
+
+.rating-order-info span {
+    color: #999184;
+    font-size: 12px;
+}
+
+.rating-pending-card form {
+    display: grid;
+    gap: 9px;
+}
+
+.rating-pending-card label {
+    color: #4d503e;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.rating-pending-card select,
+.rating-pending-card textarea {
+    width: 100%;
+    border: 1px solid #e8dfd1;
+    border-radius: 10px;
+    padding: 12px 14px;
+    outline: none;
+    background: #fff;
+    color: #454638;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.rating-pending-card select:focus,
+.rating-pending-card textarea:focus {
+    border-color: #737b58;
+    box-shadow: 0 0 0 3px rgba(115, 123, 88, .1);
+}
+
+.rating-pending-card textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.rating-submit {
+    justify-self: start;
+    margin-top: 8px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #303626;
+    color: #fffaf1;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.rating-submit:hover {
+    background: #4b5639;
+    transform: translateY(-2px);
+}
+
+/* RIWAYAT ULASAN */
+
+.rating-review-card {
+    background: #fffdf9;
+    border: 1px solid #eee5d8;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 15px;
+    box-shadow: 0 5px 18px rgba(48, 54, 38, .035);
+}
+
+.rating-product {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.rating-product img,
+.rating-no-image {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    object-fit: cover;
+    background: #f0e9dc;
+}
+
+.rating-no-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #a59a86;
+    font-size: 21px;
+}
+
+.rating-product h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #303626;
+    margin: 0 0 5px;
+}
+
+.rating-product span {
+    color: #999184;
+    font-size: 12px;
+}
+
+.rating-stars {
+    display: flex;
+    gap: 4px;
+    margin: 15px 0 8px;
+}
+
+.rating-stars i {
+    color: #ddd5c7;
+    font-size: 13px;
+}
+
+.rating-stars i.active {
+    color: #dda83e;
+}
+
+.rating-comment {
+    color: #69675d;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 8px 0;
+}
+
+.rating-date {
+    display: block;
+    color: #a39b8e;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.rating-delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 14px;
+    padding: 8px 12px;
+    border: 1px solid #ecd8d2;
+    border-radius: 8px;
+    background: #fff8f6;
+    color: #b45b4c;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.rating-delete:hover {
+    background: #b45b4c;
+    color: #fff;
+}
+
+/* KOSONG */
+
+.rating-empty {
+    text-align: center;
+    padding: 55px 20px;
+    margin-top: 18px;
+    background: #fffdf9;
+    border: 1px dashed #e4dacb;
+    border-radius: 16px;
+}
+
+.rating-empty > i {
+    color: #b6a78e;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.rating-empty h3 {
+    color: #303626;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.rating-empty p {
+    color: #999184;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* PAGINATION */
+
+.rating-pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .rating-page {
+        margin-top: 25px;
+        padding: 0 15px 40px;
+    }
+
+    .rating-header h1 {
+        font-size: 24px;
+    }
+
+    .rating-stats {
+        gap: 10px;
+    }
+
+    .rating-stat-card {
+        padding: 17px;
+    }
+
+    .rating-stat-card h2 {
+        font-size: 24px;
+    }
+
+    .rating-pending-card,
+    .rating-review-card {
+        padding: 16px;
+    }
+
+    .rating-order-info {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+}

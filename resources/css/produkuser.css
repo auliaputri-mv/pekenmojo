@@ -1,0 +1,1835 @@
+.kuliner-page {
+    width: 100%;
+    min-height: 290px;
+
+    background:
+        linear-gradient(
+            rgba(255, 247, 235, 0.82),
+            rgba(255, 247, 235, 0.88)
+        )
+        ;
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+    color: #40352d;
+    
+}
+.kuliner-page {
+    padding-top: 85px !important;
+}
+
+/* =========================================
+   HERO KATEGORI
+========================================= */
+
+.kuliner-page .kuliner-hero {
+    width: 91%;
+    max-width: 1500px;
+
+    min-height: 167px;
+
+    margin: 15px auto 0;
+    padding: 8px 7px 14px;
+
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 3px;
+
+    background:
+        linear-gradient(
+            rgba(255, 248, 238, 0.32),
+            rgba(255, 248, 238, 0.38)
+        ),
+        url('/images/pacet.jpg');
+
+    background-size: cover;
+    background-position: center 48%;
+    background-repeat: no-repeat;
+}
+
+.kuliner-page .kuliner-hero-content {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* BREADCRUMB */
+
+.kuliner-page .kuliner-breadcrumb {
+    font-size: 10px;
+    color: #625b55;
+
+    margin: 0;
+    padding: 0;
+
+    line-height: 1.5;
+}
+
+.kuliner-page .kuliner-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* JUDUL HERO */
+
+.kuliner-page .kuliner-hero-title {
+    text-align: center;
+    margin-top: 13px;
+}
+
+.kuliner-page .kuliner-hero h1 {
+    font-size: 22px;
+    font-weight: 800;
+
+    color: #382e28;
+
+    margin: 0 0 5px;
+}
+
+.kuliner-page .kuliner-subtitle {
+    font-size: 11px;
+    color: #645b53;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   FILTER KATEGORI
+========================================= */
+
+.kuliner-page .kuliner-filter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    flex-wrap: nowrap;
+    gap: 9px;
+
+    margin-top: 38px;
+
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.kuliner-page .kuliner-filter::-webkit-scrollbar {
+    display: none;
+}
+
+.kuliner-page .filter-btn {
+    flex-shrink: 0;
+
+    border: none;
+    outline: none;
+
+    background: #fff;
+    color: #51483f;
+
+    padding: 9px 19px;
+
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.kuliner-page .filter-btn:hover {
+    background: #dfe8d8;
+    color: #36543a;
+}
+
+.kuliner-page .filter-btn.active {
+    background: #36543a;
+    color: #fff;
+}
+
+
+/* =========================================
+   DAFTAR PRODUK
+========================================= */
+
+.kuliner-page .kuliner-container {
+    width: 100%;
+    max-width: 1500px;
+
+    margin: 0 auto;
+
+    padding: 20px 4.8% 10px;
+
+    background: transparent;
+}
+
+
+/* HEADING DAN SORT */
+
+.kuliner-page .kuliner-heading {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 0 auto 18px;
+}
+
+.kuliner-page .kuliner-heading h2 {
+    font-size: 15px;
+    font-weight: 800;
+
+    color: #40332b;
+
+    margin: 0;
+}
+
+.kuliner-page .kuliner-sort {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    color: #75675b;
+    font-size: 10px;
+}
+
+.kuliner-page .kuliner-sort select {
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #75675b;
+
+    font-size: 10px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   GRID PRODUK
+========================================= */
+
+.kuliner-page .kuliner-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   CARD PRODUK
+========================================= */
+
+.kuliner-page .kuliner-card {
+    width: 100%;
+    min-width: 0;
+
+    height: 130px;
+    min-height: 130px;
+
+    padding: 8px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+
+    gap: 12px;
+
+    background: #fff;
+
+    border: 1px solid rgba(220, 210, 198, 0.7);
+    border-radius: 13px;
+
+    box-shadow: 0 2px 7px rgba(80, 60, 40, 0.04);
+
+    transition: 0.25s ease;
+}
+
+.kuliner-page .kuliner-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 7px 18px rgba(70, 50, 30, 0.10);
+}
+
+
+/* GAMBAR PRODUK */
+
+.kuliner-page .kuliner-image {
+    flex: 0 0 112px;
+
+    width: 112px;
+    height: 112px;
+
+    object-fit: cover;
+
+    border-radius: 9px;
+}
+
+
+/* INFORMASI PRODUK */
+
+.kuliner-page .kuliner-info {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 1px 2px 0 0;
+}
+
+.kuliner-page .kuliner-info h3 {
+    width: 100%;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    color: #3e332c;
+
+    line-height: 1.3;
+
+    margin: 1px 0 6px;
+}
+
+.kuliner-page .kuliner-description {
+    font-size: 9px;
+
+    color: #81776e;
+
+    line-height: 1.4;
+
+    margin: 0 0 6px;
+}
+
+.kuliner-page .kuliner-price {
+    font-size: 9px;
+
+    color: #62584f;
+
+    line-height: 1.4;
+
+    margin: 0;
+}
+
+
+/* LINK PRODUK */
+
+.kuliner-page .kuliner-link {
+    display: inline-block;
+
+    margin-top: auto;
+    padding-top: 5px;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    color: #3d5840;
+
+    text-decoration: none;
+}
+
+.kuliner-page .kuliner-link span {
+    display: inline-block;
+    transition: 0.2s ease;
+}
+
+.kuliner-page .kuliner-link:hover span {
+    transform: translateX(4px);
+}
+
+
+/* EMPTY STATE */
+
+.kuliner-page .kuliner-empty {
+    text-align: center;
+
+    padding: 35px 10px;
+
+    color: #81776e;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.kuliner-page .kuliner-footer {
+    width: 100%;
+
+    padding: 10px 4.8% 25px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    background: transparent;
+
+    color: #887b70;
+    font-size: 9px;
+}
+
+.kuliner-page .kuliner-footer p {
+    margin: 0;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .kuliner-page .kuliner-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kuliner-page .kuliner-card {
+        height: 125px;
+        min-height: 125px;
+    }
+
+    .kuliner-page .kuliner-image {
+        flex-basis: 105px;
+        width: 105px;
+        height: 107px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .kuliner-page {
+        background-attachment: scroll;
+    }
+
+    /* HERO */
+
+    .kuliner-page .kuliner-hero {
+        width: 92%;
+
+        min-height: 205px;
+
+        margin-top: 12px;
+
+        padding: 10px;
+    }
+
+    .kuliner-page .kuliner-breadcrumb {
+        font-size: 10px;
+    }
+
+    .kuliner-page .kuliner-hero-title {
+        margin-top: 24px;
+    }
+
+    .kuliner-page .kuliner-hero h1 {
+        font-size: 20px;
+    }
+
+    .kuliner-page .kuliner-subtitle {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+
+    /* FILTER */
+
+    .kuliner-page .kuliner-filter {
+        margin-top: 30px;
+
+        gap: 7px;
+
+        padding-bottom: 3px;
+    }
+
+    .kuliner-page .filter-btn {
+        font-size: 10px;
+        padding: 9px 14px;
+    }
+
+
+    /* CONTAINER */
+
+    .kuliner-page .kuliner-container {
+        padding: 22px 4% 10px;
+    }
+
+    .kuliner-page .kuliner-heading {
+        align-items: center;
+        flex-direction: row;
+
+        gap: 8px;
+
+        margin-bottom: 15px;
+    }
+
+    .kuliner-page .kuliner-heading h2 {
+        font-size: 14px;
+    }
+
+    .kuliner-page .kuliner-sort {
+        font-size: 9px;
+    }
+
+    .kuliner-page .kuliner-sort select {
+        font-size: 9px;
+        max-width: 100px;
+    }
+
+
+    /* GRID */
+
+    .kuliner-page .kuliner-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+
+    /* CARD */
+
+    .kuliner-page .kuliner-card {
+        height: 125px;
+        min-height: 125px;
+
+        padding: 8px;
+
+        gap: 12px;
+
+        border-radius: 12px;
+    }
+
+    .kuliner-page .kuliner-image {
+        flex: 0 0 108px;
+
+        width: 108px;
+        height: 107px;
+    }
+
+    .kuliner-page .kuliner-info h3 {
+        font-size: 13px;
+    }
+
+    .kuliner-page .kuliner-description,
+    .kuliner-page .kuliner-price {
+        font-size: 10px;
+    }
+
+    .kuliner-page .kuliner-link {
+        font-size: 10px;
+    }
+
+
+    /* FOOTER */
+
+    .kuliner-page .kuliner-footer {
+        flex-direction: column;
+
+        padding: 15px 5% 25px;
+
+        font-size: 9px;
+    }
+
+}
+
+
+/* HP KECIL */
+
+@media (max-width: 360px) {
+
+    .kuliner-page .kuliner-image {
+        flex-basis: 95px;
+        width: 95px;
+        height: 107px;
+    }
+
+    .kuliner-page .kuliner-card {
+        gap: 9px;
+    }
+
+    .kuliner-page .kuliner-info h3 {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ========================================
+   DETAIL PRODUK - PEKEN MOJO
+======================================== */
+
+.product-detail-page {
+    background: #fffaf6;
+    color: #44352d;
+    padding: 100px 8% 70px;
+    min-height: 100vh;
+}
+
+/* TOPBAR & BREADCRUMB */
+
+.detail-topbar {
+    margin-bottom: 35px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: #a18b7c;
+}
+
+.breadcrumb a {
+    color: #95664c;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.breadcrumb a:hover {
+    color: #c4774d;
+}
+
+.breadcrumb span {
+    color: #514034;
+    font-weight: 600;
+}
+
+/* ========================================
+   DETAIL UTAMA
+======================================== */
+
+.product-main {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 65px;
+    align-items: start;
+}
+
+/* GALERI FOTO */
+
+.product-gallery {
+    width: 100%;
+}
+
+.main-product-image {
+    width: 100%;
+    height: 440px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #eee1d5;
+}
+
+.main-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.main-product-image:hover img {
+    transform: scale(1.04);
+}
+
+.product-thumbnails {
+    display: flex;
+    gap: 14px;
+    margin-top: 17px;
+}
+
+.product-thumbnails img {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.product-thumbnails img:hover {
+    border-color: #b87954;
+    transform: translateY(-3px);
+}
+
+.gallery-caption {
+    font-size: 12px;
+    color: #a18b7c;
+    margin-top: 13px;
+}
+
+/* ========================================
+   INFORMASI PRODUK
+======================================== */
+
+.product-information {
+    padding-top: 12px;
+}
+
+.product-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #a56c4a;
+    margin-bottom: 15px;
+}
+
+.product-information h1 {
+    font-size: 39px;
+    line-height: 1.2;
+    color: #493629;
+    margin: 0 0 12px;
+    font-weight: 700;
+}
+
+.product-information h4 {
+    font-size: 15px;
+    font-weight: 500;
+    color: #927a69;
+    margin-bottom: 25px;
+}
+
+.product-price {
+    font-size: 29px;
+    color: #a45f3e;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.price-note {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #927f70;
+    max-width: 440px;
+}
+
+.product-specifications {
+    border-top: 1px solid #eadbd0;
+    border-bottom: 1px solid #eadbd0;
+    padding: 18px 0;
+    margin: 25px 0;
+}
+
+.product-specifications p {
+    font-size: 14px;
+    margin: 12px 0;
+    color: #78675a;
+}
+
+.product-specifications strong {
+    color: #493629;
+}
+
+/* TOMBOL AKSI */
+
+.product-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-checkout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 13px 24px;
+    border-radius: 30px;
+
+    background: #795638;
+    color: #fff;
+
+    text-decoration: none;
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+.btn-checkout:hover {
+    background: #5e4029;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.btn-contact {
+    display: inline-block;
+    background: #986344;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-contact:hover {
+    background: #75472f;
+    transform: translateY(-2px);
+}
+
+.btn-share {
+    background: transparent;
+    color: #79543e;
+    border: 1px solid #b99a83;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-share:hover {
+    background: #f2e5da;
+}
+
+.umkm-profile-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: #a56c4a;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.umkm-profile-link:hover {
+    text-decoration: underline;
+}
+
+.product-review {
+    font-size: 12px;
+    color: #a18b7c;
+    margin-top: 28px;
+}
+
+/* ========================================
+   DESKRIPSI & INFORMASI UMKM
+======================================== */
+
+.product-extra {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 35px;
+    margin-top: 85px;
+    align-items: stretch;
+}
+
+.product-description,
+.product-umkm-info {
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.product-description {
+    background: #f5ebe3;
+}
+
+.product-description h3,
+.product-umkm-info h3 {
+    font-size: 21px;
+    color: #503b2e;
+    margin-bottom: 20px;
+}
+
+.product-description p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #78675a;
+}
+
+.product-description h4 {
+    margin-top: 25px;
+    margin-bottom: 12px;
+    color: #594333;
+}
+
+.product-description ul {
+    padding-left: 20px;
+    color: #78675a;
+}
+
+.product-description li {
+    font-size: 14px;
+    line-height: 2;
+}
+
+.description-note {
+    margin-top: 20px;
+    font-size: 12px !important;
+    font-style: italic;
+}
+
+.product-umkm-info {
+    background: #79533d;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.product-umkm-info h3 {
+    color: #e9c9ad;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.product-umkm-info h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.product-umkm-info p {
+    color: #eadbd0;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.btn-umkm-profile {
+    display: inline-block;
+    width: fit-content;
+    margin-top: 15px;
+    padding: 12px 18px;
+    border: 1px solid #e9c9ad;
+    border-radius: 7px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.btn-umkm-profile:hover {
+    background: #fff;
+    color: #79533d;
+}
+
+/* ========================================
+   PRODUK LAINNYA
+======================================== */
+
+.related-products {
+    margin-top: 90px;
+}
+
+.related-products > h2 {
+    font-size: 26px;
+    color: #493629;
+    margin-bottom: 30px;
+}
+
+.related-product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.related-product-card {
+    background: #fff;
+    border: 1px solid #eee1d7;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.related-product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(91, 61, 42, 0.09);
+}
+
+.related-product-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.related-product-card div {
+    padding: 20px;
+}
+
+.related-product-card h3 {
+    font-size: 17px;
+    color: #493629;
+    margin-bottom: 8px;
+}
+
+.related-product-card p {
+    font-size: 13px;
+    color: #987d6b;
+    margin-bottom: 8px;
+}
+
+.related-product-card small {
+    display: block;
+    font-size: 12px;
+    color: #a18b7c;
+    margin-bottom: 18px;
+}
+
+.related-product-card a {
+    text-decoration: none;
+    color: #a56c4a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.related-product-card a:hover {
+    color: #70442e;
+}
+
+/* ========================================
+   BAGIAN BAWAH
+======================================== */
+
+.detail-bottom {
+    margin-top: 80px;
+    padding-top: 25px;
+    border-top: 1px solid #e8d9ce;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    font-size: 13px;
+    color: #a18b7c;
+}
+
+.detail-bottom a {
+    color: #986344;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.detail-bottom a:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   RESPONSIVE TABLET
+======================================== */
+
+@media (max-width: 992px) {
+    .product-detail-page {
+        padding: 30px 5%;
+    }
+
+    .product-main {
+        gap: 35px;
+    }
+
+    .main-product-image {
+        height: 350px;
+    }
+
+    .product-information h1 {
+        font-size: 32px;
+    }
+
+    .product-extra {
+        grid-template-columns: 1fr;
+        margin-top: 60px;
+    }
+
+    .related-product-grid {
+        gap: 15px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE HP
+======================================== */
+
+@media (max-width: 650px) {
+    .product-detail-page {
+        padding: 25px 5%;
+    }
+
+    .product-main {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .main-product-image {
+        height: 300px;
+    }
+
+    .product-information h1 {
+        font-size: 29px;
+    }
+
+    .product-price {
+        font-size: 25px;
+    }
+
+    .product-actions {
+        flex-wrap: wrap;
+    }
+
+    .product-extra {
+        margin-top: 55px;
+        gap: 20px;
+    }
+
+    .product-description,
+    .product-umkm-info {
+        padding: 23px;
+    }
+
+    .related-products {
+        margin-top: 60px;
+    }
+
+    .related-products > h2 {
+        font-size: 22px;
+    }
+
+    .related-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .related-product-card img {
+        height: 220px;
+    }
+
+    .detail-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 55px;
+    }
+}
+
+/* ========================================
+   PRODUCT BOTTOM - KERANJANG & ULASAN
+======================================== */
+
+.product-bottom-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 30px;
+    align-items: stretch;
+}
+
+/* PANEL KERANJANG & ULASAN */
+
+.product-cart-panel,
+.product-review-panel {
+    min-width: 0;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid #eee1d7;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(91, 61, 42, 0.05);
+}
+
+/* HEADING */
+
+.bottom-panel-heading,
+.product-review-panel .reviews-heading {
+    margin-bottom: 20px;
+}
+
+.bottom-panel-heading h2,
+.product-review-panel .reviews-heading h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #493629;
+    margin: 5px 0 8px;
+}
+
+.bottom-panel-heading p,
+.product-review-panel .reviews-heading p {
+    font-size: 12px;
+    color: #918273;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.bottom-panel-heading .section-label,
+.product-review-panel .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #82916d;
+}
+
+/* ========================================
+   FORM KERANJANG
+======================================== */
+
+.add-cart-form {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.cart-form-group {
+    width: 100%;
+    margin-bottom: 17px;
+}
+
+.cart-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #493629;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cart-form-group select,
+.cart-form-group input {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 14px;
+    background: #fff;
+    border: 1px solid #ded5c9;
+    border-radius: 9px;
+    outline: none;
+    color: #493629;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    transition: .25s ease;
+}
+
+.cart-form-group select:focus,
+.cart-form-group input:focus {
+    border-color: #526b48;
+    box-shadow: 0 0 0 3px rgba(82, 107, 72, .1);
+}
+
+.cart-form-group select:disabled {
+    background: #f3f0ec;
+    cursor: not-allowed;
+}
+
+.btn-add-cart {
+    width: 100%;
+    min-height: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 20px;
+    background: #526b48;
+    border: 1px solid #526b48;
+    border-radius: 30px;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.btn-add-cart:hover {
+    background: #3e5536;
+    border-color: #3e5536;
+    transform: translateY(-2px);
+}
+
+
+
+
+/* ========================================
+   RINGKASAN RATING
+======================================== */
+
+.product-review-panel .reviews-summary {
+    padding: 12px 0 17px;
+    border-bottom: 1px solid #eee7df;
+}
+
+.product-review-panel .rating-average h3 {
+    font-size: 27px;
+    color: #493629;
+    margin: 0 0 5px;
+}
+
+.product-review-panel .rating-average h3 span {
+    font-size: 12px;
+    color: #9a8c7d;
+}
+
+.product-review-panel .rating-stars,
+.product-review-panel .review-rating {
+    display: flex;
+    gap: 4px;
+    font-size: 12px;
+    color: #ded7cc;
+}
+
+.product-review-panel .rating-stars .active,
+.product-review-panel .review-rating .active {
+    color: #e6a83e;
+}
+
+.product-review-panel .rating-average p {
+    font-size: 10px;
+    color: #998b7c;
+    margin: 6px 0 0;
+}
+
+/* ========================================
+   DAFTAR ULASAN
+======================================== */
+
+.product-review-panel .reviews-list {
+    max-height: 350px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.product-review-panel .review-card {
+    padding: 14px 0;
+    border-bottom: 1px solid #eee7df;
+}
+
+.product-review-panel .review-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.product-review-panel .review-avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e9e2d5;
+    color: #526b48;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.product-review-panel .review-user-info h4 {
+    font-size: 12px;
+    color: #493629;
+    margin: 0 0 3px;
+}
+
+.product-review-panel .review-user-info small {
+    font-size: 10px;
+    color: #a39789;
+}
+
+.product-review-panel .review-comment {
+    font-size: 11px;
+    color: #756657;
+    line-height: 1.7;
+    margin: 8px 0 0;
+}
+
+/* BELUM ADA ULASAN */
+
+.product-review-panel .reviews-empty {
+    text-align: center;
+    padding: 30px 12px;
+    color: #998b7c;
+}
+
+.product-review-panel .reviews-empty i {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.product-review-panel .reviews-empty h3 {
+    font-size: 14px;
+    color: #493629;
+    margin: 5px 0;
+}
+
+.product-review-panel .reviews-empty p {
+    font-size: 10px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ========================================
+   RESPONSIVE DETAIL PRODUK
+======================================== */
+
+@media (max-width: 992px) {
+
+    .product-detail-page {
+        padding: 100px 5% 60px;
+    }
+
+    .product-main {
+        gap: 30px;
+    }
+
+    .main-product-image {
+        height: 350px;
+    }
+
+    .product-information h1 {
+        font-size: 32px;
+    }
+
+    .product-extra {
+        grid-template-columns: 1fr;
+        margin-top: 60px;
+    }
+
+    .related-product-grid {
+        gap: 15px;
+    }
+
+    .product-bottom-grid {
+        gap: 18px;
+    }
+
+    .product-cart-panel,
+    .product-review-panel {
+        padding: 20px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE HP
+======================================== */
+
+@media (max-width: 650px) {
+
+    .product-detail-page {
+        padding: 90px 5% 40px;
+    }
+
+    .product-main {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .main-product-image {
+        height: 300px;
+    }
+
+    .product-information h1 {
+        font-size: 29px;
+    }
+
+    .product-price {
+        font-size: 25px;
+    }
+
+    .product-actions {
+        flex-wrap: wrap;
+    }
+
+    .product-bottom-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+        margin-top: 25px;
+    }
+
+    .product-cart-panel,
+    .product-review-panel {
+        padding: 20px;
+    }
+
+    .product-extra {
+        margin-top: 45px;
+        gap: 20px;
+    }
+
+    .product-description,
+    .product-umkm-info {
+        padding: 23px;
+    }
+
+    .related-products {
+        margin-top: 55px;
+    }
+
+    .related-products > h2 {
+        font-size: 22px;
+    }
+
+    .related-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .related-product-card img {
+        height: 220px;
+    }
+
+    .detail-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 45px;
+    }
+}
+
+/* HP KECIL */
+
+@media (max-width: 360px) {
+
+    .product-detail-page {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .product-cart-panel,
+    .product-review-panel {
+        padding: 15px;
+    }
+
+    .product-information h1 {
+        font-size: 25px;
+    }
+
+}
+
+
+/* =====================================
+   PILIHAN VARIAN PRODUK
+===================================== */
+
+.product-variants {
+    margin-top: 25px;
+}
+
+.product-variants h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #393a30;
+    margin-bottom: 5px;
+}
+
+.varian-hint {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 16px;
+}
+
+/* LIST VARIAN */
+
+.variant-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid #eeeae1;
+}
+
+.variant-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 2px;
+    border-bottom: 1px solid #eeeae1;
+    background: transparent;
+}
+
+/* CHECKBOX */
+
+.variant-choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.variant-checkbox {
+    width: 16px;
+    height: 16px;
+    accent-color: #74804f;
+    cursor: pointer;
+}
+
+.variant-checkbox:disabled {
+    cursor: not-allowed;
+}
+
+.variant-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #424237;
+}
+
+/* DETAIL VARIAN */
+
+.variant-detail {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.variant-detail strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #657044;
+    white-space: nowrap;
+}
+
+.variant-detail small {
+    font-size: 12px;
+    color: #999;
+    white-space: nowrap;
+}
+
+/* JUMLAH */
+
+.variant-quantity {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.variant-quantity label {
+    font-size: 12px;
+    color: #888;
+}
+
+.variant-qty {
+    width: 52px;
+    height: 30px;
+    border: 1px solid #e5e2d9;
+    border-radius: 6px;
+    padding: 4px 6px;
+    font-size: 13px;
+    text-align: center;
+    color: #444;
+    background: #fff;
+    outline: none;
+}
+
+.variant-qty:focus {
+    border-color: #849064;
+}
+
+.variant-qty:disabled {
+    background: #f5f4f0;
+    color: #bbb;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   TOTAL HARGA
+===================================== */
+
+.variant-total {
+    margin-top: 22px;
+    padding: 16px 18px;
+    background: #f7f6f1;
+    border-radius: 9px;
+}
+
+.variant-total > span {
+    font-size: 13px;
+    color: #777;
+}
+
+.variant-total h2 {
+    font-size: 25px;
+    font-weight: 650;
+    color: #68764a;
+    margin: 5px 0;
+}
+
+.price-note {
+    font-size: 11px;
+    color: #999;
+    line-height: 1.6;
+}
+
+/* =====================================
+   RINGKASAN KERANJANG
+===================================== */
+
+.cart-total-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    margin-top: 12px;
+    border-top: 1px solid #eeeae1;
+}
+
+.cart-total-summary span {
+    font-size: 14px;
+    color: #666;
+}
+
+.cart-total-summary h3 {
+    font-size: 19px;
+    color: #68764a;
+    font-weight: 650;
+    margin: 0;
+}
+
+/* TOMBOL */
+
+.btn-add-cart:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .variant-option {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .variant-detail {
+        width: 100%;
+        justify-content: space-between;
+        padding-left: 26px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .variant-total h2 {
+        font-size: 22px;
+    }
+
+}
+
+.variant-checkbox {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    border: 1.3px solid #c9c9bd;
+    border-radius: 3px;
+    background: #fff;
+    cursor: pointer;
+    position: relative;
+    margin: 0;
+}
+
+.variant-checkbox:checked {
+    background: #78845a;
+    border-color: #78845a;
+}
+
+.variant-checkbox:checked::after {
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 7px;
+    border: solid white;
+    border-width: 0 1.5px 1.5px 0;
+    top: 1px;
+    left: 4px;
+    transform: rotate(45deg);
+}
+
+/* Ringkas jarak antarvarian */
+.variant-option {
+    padding: 9px 2px;
+    gap: 8px;
+}
+
+.variant-list {
+    gap: 0;
+}
+
+.variant-choice {
+    gap: 7px;
+}
+
+/* =====================================
+   DETAIL PRODUK - LAYOUT BARU
+===================================== */
+
+.product-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.product-left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.product-right-column {
+    min-width: 0;
+}
+
+.product-left-column .product-cart-panel {
+    width: 100%;
+    margin: 0;
+}
+
+/* PANEL KERANJANG */
+.product-cart-panel {
+    padding: 22px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+    .product-main {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .product-left-column {
+        gap: 18px;
+    }
+}
+
+.product-left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.product-left-column .product-gallery,
+.product-left-column .product-cart-panel,
+.product-left-column .product-review-panel {
+    width: 100%;
+    margin: 0;
+}
+
+.product-right-column {
+    min-width: 0;
+}
+
+.product-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+@media (max-width: 650px) {
+    .product-main {
+        grid-template-columns: 1fr;
+    }
+}

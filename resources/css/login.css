@@ -1,0 +1,528 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Reem+Kufi+Fun:wght@400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: #1e1e1e;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+    color: #38332f;
+}
+
+/* MAIN CONTAINER */
+
+.auth-container {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 840px;
+    background: #fff;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+/* FORM PANEL */
+
+.form-panel {
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 70px;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 460px;
+}
+
+.form-header {
+    margin-bottom: 25px;
+}
+
+.form-header h2 {
+    font-size: 27px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.form-header p {
+    font-size: 13px;
+    color: #99918a;
+}
+
+/* INPUT */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 45px;
+    padding: 0 15px;
+    border: 1px solid #e5e1d9;
+    border-radius: 11px;
+    background: #faf9f5;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.form-group input:focus {
+    border-color: #36543a;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(54, 84, 58, .08);
+}
+
+.form-group input::placeholder {
+    color: #aaa49b;
+    font-size: 11px;
+}
+
+/* PASSWORD */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 95px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #36543a;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+/* FORGOT PASSWORD */
+
+.forgot-password {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -5px;
+    margin-bottom: 23px;
+}
+
+.forgot-password a {
+    text-decoration: none;
+    color: #36543a;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+/* BUTTON */
+
+.btn-primary {
+    width: 100%;
+    height: 45px;
+    background: #36543a;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-primary:hover {
+    background: #263e2a;
+    transform: translateY(-2px);
+}
+
+/* DIVIDER */
+
+.divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 22px 0 15px;
+}
+
+.divider span {
+    font-size: 10px;
+    color: #999;
+}
+
+/* GOOGLE BUTTON */
+
+.google-button {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #e5e1d9;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #38332f;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.google-button:hover {
+    background: #faf9f5;
+    border-color: #36543a;
+}
+
+.google-button img {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+}
+
+/* FOOTER */
+
+.form-footer {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.form-footer p {
+    font-size: 11px;
+    color: #777;
+    margin-bottom: 8px;
+}
+
+.btn-small {
+    display: inline-block;
+    min-width: 110px;
+    padding: 8px 25px;
+    border-radius: 30px;
+    background: #36543a;
+    color: #fff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.btn-small:hover {
+    background: #263e2a;
+}
+
+/* BRAND PANEL */
+
+.brand-panel {
+    position: relative;
+    background: #f5f1e7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 65px 45px;
+    overflow: hidden;
+}
+
+/* LENGKUNGAN */
+
+.brand-panel::before {
+    content: '';
+    position: absolute;
+    top: -5%;
+    left: -100px;
+    width: 150px;
+    height: 110%;
+    background: #fff;
+    border-radius: 50%;
+}
+
+/* LOGO */
+
+.brand-logo {
+    position: absolute;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 2;
+}
+
+.brand-logo img:first-child {
+    width: 9rem;
+    height: 9rem;
+    object-fit: contain;
+}
+
+.brand-logo img:last-child {
+    width: 13rem;
+    max-height: 6rem;
+    object-fit: contain;
+}
+
+/* BRAND TEXT */
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-top: 6rem;
+}
+
+.brand-content h2 {
+    font-size: 27px;
+    line-height: 1.4;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.brand-content p {
+    font-family: 'Reem Kufi Fun', sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #777066;
+    max-width: 300px;
+}
+
+/* BACK HOME */
+
+.back-home {
+    position: absolute;
+    bottom: 12.5rem;
+    right: 45px;
+    z-index: 3;
+    text-decoration: none;
+    color: #36543a;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.back-home span {
+    margin-left: 5px;
+}
+.back-home:hover {
+    text-decoration: underline;
+}
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .auth-container {
+        grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .form-panel {
+        padding: 45px 35px;
+    }
+
+    .brand-panel {
+        padding: 40px 25px;
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 15px;
+        background: #f5f1e7;
+    }
+
+    .auth-container {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .brand-panel {
+        order: -1;
+        min-height: 240px;
+        padding: 25px;
+    }
+
+    .brand-panel::before {
+        display: none;
+    }
+
+    .brand-logo {
+        position: static;
+        gap: 5px;
+    }
+
+    .brand-logo img:first-child {
+        width: 65px;
+        height: 65px;
+    }
+
+    .brand-logo img:last-child {
+        width: 145px;
+    }
+
+    .brand-content {
+        display: none;
+    }
+
+    .back-home {
+        position: static;
+        margin-top: 20px;
+    }
+
+    .form-panel {
+        padding: 35px 25px;
+    }
+
+    .form-header h2 {
+        font-size: 24px;
+    }
+
+    .form-footer {
+        margin-top: 35px;
+    }
+}
+
+.login-error {
+    background: #fff1ed;
+    border: 1px solid #f1d5ce;
+    color: #b34c3e;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+/* =================================
+   AUTH PARALLAX
+================================= */
+
+.brand-panel,
+.form-panel {
+    will-change: transform;
+}
+
+.brand-logo,
+.brand-content,
+.back-home,
+.form-wrapper {
+    will-change: transform;
+}
+
+/* Menghindari efek hover mengganggu parallax */
+@media (prefers-reduced-motion: reduce) {
+    .brand-panel,
+    .form-panel,
+    .brand-logo,
+    .brand-content,
+    .back-home,
+    .form-wrapper {
+        will-change: auto;
+    }
+}
+
+/* =================================
+   PASSWORD REQUIREMENTS
+================================= */
+
+.password-requirements {
+    margin: -8px 0 20px;
+    padding: 13px 15px;
+    background: #f7f7f2;
+    border-radius: 12px;
+}
+
+.requirement-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #333;
+}
+
+.requirement {
+    font-size: 12px;
+    color: #999;
+    margin: 6px 0;
+    transition: .25s ease;
+}
+
+.requirement span {
+    display: inline-block;
+    width: 18px;
+    font-weight: bold;
+}
+
+.requirement.valid {
+    color: #36543a;
+}
+
+.match-message {
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.match-message.valid {
+    color: #36543a;
+}
+
+.match-message.invalid {
+    color: #c0392b;
+}
+
+.btn-primary:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* Jarak tombol password */
+#submit-button {
+    margin-top: 5px;
+}
+
+/* Tombol nonaktif */
+.btn-primary:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.form-group textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+}
+
+.form-group textarea:focus,
+.form-group input:focus {
+    border-color: #36543a;
+}
+
+.error-message {
+    display: block;
+    color: #d93025;
+    font-size: 12px;
+    margin-top: 5px;
+}

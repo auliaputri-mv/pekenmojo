@@ -1,0 +1,158 @@
+
+/* =====================================
+   FORM PRODUK UNGGULAN
+===================================== */
+
+.unggulan-option {
+    padding: 18px 20px;
+    background: #f3eadd;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: .2s;
+}
+
+.unggulan-option:hover {
+    border-color: var(--olive);
+}
+
+.unggulan-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.unggulan-toggle input {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--olive);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.unggulan-toggle strong {
+    display: block;
+    color: var(--dark-green);
+    font-size: 14px;
+}
+
+.unggulan-toggle small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   VARIAN PRODUK
+===================================== */
+
+.variant-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.variant-item {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    background: #fffaf2;
+}
+
+.hapus-varian {
+    margin-top: 12px;
+    border: none;
+    background: #f5e4df;
+    color: var(--red);
+    padding: 9px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.hapus-varian:hover {
+    background: #ecd1c9;
+}
+
+/* =====================================
+   FOTO PRODUK
+===================================== */
+
+.product-photo-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.photo-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.photo-item img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.photo-item label {
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* =====================================
+   BADGE PRODUK UNGGULAN
+===================================== */
+
+.unggulan-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #f3e7c8;
+    color: #8a682b;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.biasa-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #eee9e1;
+    color: #817565;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width: 650px) {
+    .variant-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .variant-item {
+        padding: 13px;
+    }
+
+    .unggulan-option {
+        padding: 14px;
+    }
+}

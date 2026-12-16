@@ -30,7 +30,7 @@ function initHomePage() {
             '/images/budhatidur2.jpeg',
             '/images/bg home.jpeg',
             '/images/pacet.jpg',
-            '/images/Mayangrontek.jpg'
+         
         ];
 
         let currentIndex = 0;

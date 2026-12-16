@@ -4,92 +4,143 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use App\Models\Produk;
 use App\Models\ProdukVarian;
 use App\Models\Keranjang;
 use App\Models\KeranjangItem;
+use Illuminate\Support\Facades\DB;
 
 class KeranjangController extends Controller
 {
-   public function index()
-{
-    $keranjang = Keranjang::with([
-        'items.produk.umkm',
-        'items.varian',
-        'items.produk.fotos'
-    ])
-    ->firstOrCreate([
-        'user_id' => auth()->id()
-    ]);
+    // ==========================================
+    // MENAMPILKAN KERANJANG
+    // ==========================================
 
-    $subtotal = $keranjang->items->sum(function ($item) {
-        return $item->varian->harga * $item->jumlah;
-    });
-
-    return view(
-        'users.user.keranjang.index',
-        compact('keranjang', 'subtotal')
-    );
-}
-
-    // Menambahkan produk ke keranjang
-    public function store(Request $request)
+    public function index()
     {
-        $
-$request->validate([
-    'varian_id' => ['required', 'array', 'min:1'],
-    'varian_id.*' => ['required', 'integer', 'distinct', 'exists:produk_varians,id'],
-
-    'jumlah' => ['required', 'array'],
-    'jumlah.*' => ['required', 'integer', 'min:1'],
-]);
-
-
-        $varian = ProdukVarian::with('produk')
-            ->where('id', $validated['produk_varian_id'])
-            ->where('status', true)
-            ->firstOrFail();
-
-        if (!$varian->produk || !$varian->produk->status) {
-            return back()->with('error', 'Produk tidak tersedia.');
-        }
-
-        $keranjang = Keranjang::firstOrCreate([
+        $keranjang = Keranjang::with([
+            'items.produk.umkm',
+            'items.varian',
+            'items.produk.fotos'
+        ])->firstOrCreate([
             'user_id' => auth()->id()
         ]);
 
-        $item = KeranjangItem::where('keranjang_id', $keranjang->id)
-            ->where('produk_varian_id', $varian->id)
-            ->first();
+        $subtotal = $keranjang->items->sum(function ($item) {
+            return $item->varian
+                ? $item->varian->harga * $item->jumlah
+                : 0;
+        });
 
-        $jumlahBaru = ($item ? $item->jumlah : 0) + $validated['jumlah'];
+        return view(
+            'users.user.keranjang.index',
+            compact('keranjang', 'subtotal')
+        );
+    }
 
-        if ($jumlahBaru > $varian->stok) {
-            return back()->with('error', 'Jumlah melebihi stok yang tersedia.');
+    // ==========================================
+    // MENAMBAHKAN PRODUK KE KERANJANG
+    // ==========================================
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'varian_id' => ['required', 'array', 'min:1'],
+            'varian_id.*' => [
+    'required',
+    'integer',
+    'distinct',
+    'exists:produk_varian,id'
+],
+
+            'jumlah' => ['required', 'array'],
+            'jumlah.*' => [
+                'required',
+                'integer',
+                'min:1'
+            ],
+        ]);
+
+        if (count($validated['varian_id']) !== count($validated['jumlah'])) {
+            return back()->with(
+                'error',
+                'Data varian dan jumlah tidak sesuai.'
+            );
         }
 
-        KeranjangItem::updateOrCreate(
-            [
-                'keranjang_id' => $keranjang->id,
-                'produk_varian_id' => $varian->id
-            ],
-            [
-                'produk_id' => $varian->produk_id,
-                'jumlah' => $jumlahBaru
-            ]
-        );
+        try {
+            DB::transaction(function () use ($validated) {
+
+                $keranjang = Keranjang::firstOrCreate([
+                    'user_id' => auth()->id()
+                ]);
+
+                foreach ($validated['varian_id'] as $index => $varianId) {
+
+                    $varian = ProdukVarian::with('produk')
+                        ->where('id', $varianId)
+                        ->where('status', true)
+                        ->lockForUpdate()
+                        ->firstOrFail();
+
+                    if (
+                        !$varian->produk ||
+                        !$varian->produk->status
+                    ) {
+                        throw new \Exception(
+                            'Produk ' . ($varian->produk->nama_produk ?? '') .
+                            ' tidak tersedia.'
+                        );
+                    }
+
+                    $jumlah = (int) $validated['jumlah'][$index];
+
+                    $item = KeranjangItem::where(
+                        'keranjang_id',
+                        $keranjang->id
+                    )
+                    ->where('produk_varian_id', $varian->id)
+                    ->lockForUpdate()
+                    ->first();
+
+                    $jumlahBaru = ($item ? $item->jumlah : 0) + $jumlah;
+
+                    if ($jumlahBaru > $varian->stok) {
+                        throw new \Exception(
+                            'Jumlah ' . $varian->nama_varian .
+                            ' melebihi stok yang tersedia.'
+                        );
+                    }
+
+                    KeranjangItem::updateOrCreate(
+                        [
+                            'keranjang_id' => $keranjang->id,
+                            'produk_varian_id' => $varian->id
+                        ],
+                        [
+                            'produk_id' => $varian->produk_id,
+                            'jumlah' => $jumlahBaru
+                        ]
+                    );
+                }
+            });
+
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         return redirect()
             ->route('keranjang.index')
             ->with('success', 'Produk berhasil ditambahkan ke keranjang.');
     }
 
-    // Mengubah jumlah produk
+    // ==========================================
+    // MENGUBAH JUMLAH PRODUK
+    // ==========================================
+
     public function update(Request $request, $id)
     {
-        $request->validate([
-            'jumlah' => 'required|integer|min:1'
+        $validated = $request->validate([
+            'jumlah' => ['required', 'integer', 'min:1']
         ]);
 
         $item = KeranjangItem::with('varian')
@@ -98,18 +149,34 @@ $request->validate([
             })
             ->findOrFail($id);
 
-        if ($request->jumlah > $item->varian->stok) {
-            return back()->with('error', 'Jumlah melebihi stok tersedia.');
+        if (!$item->varian || !$item->varian->status) {
+            return back()->with(
+                'error',
+                'Varian produk sudah tidak tersedia.'
+            );
+        }
+
+        if ($validated['jumlah'] > $item->varian->stok) {
+            return back()->with(
+                'error',
+                'Jumlah melebihi stok tersedia.'
+            );
         }
 
         $item->update([
-            'jumlah' => $request->jumlah
+            'jumlah' => $validated['jumlah']
         ]);
 
-        return back()->with('success', 'Jumlah produk berhasil diperbarui.');
+        return back()->with(
+            'success',
+            'Jumlah produk berhasil diperbarui.'
+        );
     }
 
-    // Menghapus produk dari keranjang
+    // ==========================================
+    // MENGHAPUS PRODUK DARI KERANJANG
+    // ==========================================
+
     public function destroy($id)
     {
         $item = KeranjangItem::whereHas('keranjang', function ($query) {
@@ -118,57 +185,70 @@ $request->validate([
 
         $item->delete();
 
-        return back()->with('success', 'Produk berhasil dihapus dari keranjang.');
-    }
-    // Menampilkan halaman checkout dari keranjang
-public function checkout(Request $request)
-{
-    $request->validate([
-        'items' => 'required|array|min:1',
-        'items.*' => 'required|integer|distinct'
-    ]);
-
-    $keranjang = Keranjang::where('user_id', auth()->id())
-        ->firstOrFail();
-
-    $items = KeranjangItem::with([
-        'produk.umkm',
-        'produk.fotos',
-        'varian'
-    ])
-    ->where('keranjang_id', $keranjang->id)
-    ->whereIn('id', $request->items)
-    ->get();
-
-    // Pastikan semua item yang dikirim memang milik keranjang user
-    if ($items->count() !== count($request->items)) {
-        return redirect()
-            ->route('keranjang.index')
-            ->with('error', 'Ada produk pilihan yang tidak valid.');
+        return back()->with(
+            'success',
+            'Produk berhasil dihapus dari keranjang.'
+        );
     }
 
-    // Periksa ketersediaan produk dan stok
-    foreach ($items as $item) {
-        if (
-            !$item->produk ||
-            !$item->produk->status ||
-            !$item->varian ||
-            !$item->varian->status ||
-            $item->jumlah > $item->varian->stok
-        ) {
+    // ==========================================
+    // CHECKOUT DARI KERANJANG
+    // ==========================================
+
+    public function checkout(Request $request)
+    {
+        $validated = $request->validate([
+            'items' => ['required', 'array', 'min:1'],
+            'items.*' => ['required', 'integer', 'distinct']
+        ]);
+
+        $keranjang = Keranjang::where(
+            'user_id',
+            auth()->id()
+        )->firstOrFail();
+
+        $items = KeranjangItem::with([
+            'produk.umkm',
+            'produk.fotos',
+            'varian'
+        ])
+        ->where('keranjang_id', $keranjang->id)
+        ->whereIn('id', $validated['items'])
+        ->get();
+
+        // Validasi kepemilikan item
+        if ($items->count() !== count($validated['items'])) {
             return redirect()
                 ->route('keranjang.index')
-                ->with('error', 'Ada produk yang sudah tidak tersedia atau stoknya tidak mencukupi.');
+                ->with('error', 'Ada produk pilihan yang tidak valid.');
         }
+
+        // Validasi stok dan ketersediaan
+        foreach ($items as $item) {
+
+            if (
+                !$item->produk ||
+                !$item->produk->status ||
+                !$item->varian ||
+                !$item->varian->status ||
+                $item->jumlah > $item->varian->stok
+            ) {
+                return redirect()
+                    ->route('keranjang.index')
+                    ->with(
+                        'error',
+                        'Ada produk yang sudah tidak tersedia atau stoknya tidak mencukupi.'
+                    );
+            }
+        }
+
+        $subtotal = $items->sum(function ($item) {
+            return $item->varian->harga * $item->jumlah;
+        });
+
+        return view(
+            'users.user.order.create-cart',
+            compact('items', 'subtotal')
+        );
     }
-
-    $subtotal = $items->sum(function ($item) {
-        return $item->varian->harga * $item->jumlah;
-    });
-
-    return view('users.user.order.create-cart', compact(
-        'items',
-        'subtotal'
-    ));
-}
 }

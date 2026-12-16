@@ -545,25 +545,25 @@ class OrderController extends Controller
     }
 
     // ==========================================
-    // HALAMAN PEMBAYARAN
-    // ==========================================
+// HALAMAN PEMBAYARAN
+// ==========================================
 
-    public function payment($id)
-    {
-        $order = Order::with([
-            'details.produk.umkm',
-            'details.produk.fotos',
-            'details.varian',
-        ])
-            ->where('user_id', auth()->id())
-            ->findOrFail($id);
+public function payment($id)
+{
+    $order = Order::with([
+        'details.produk.umkm',
+        'details.produk.fotos',
+        'details.varian',
+    ])
+        ->where('user_id', auth()->id())
+        ->findOrFail($id);
 
-        if ($order->metode_pembayaran !== 'qris') {
-            abort(404);
-        }
-
-        return view('users.user.order.payment', compact('order'));
+    if ($order->metode_pembayaran !== 'qris') {
+        abort(404);
     }
+
+    return view('users.user.order.index', compact('order'));
+}
 
     // ==========================================
     // UPLOAD BUKTI PEMBAYARAN QRIS

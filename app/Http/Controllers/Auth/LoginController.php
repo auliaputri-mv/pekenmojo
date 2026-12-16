@@ -10,33 +10,50 @@ use Illuminate\Validation\Rules\Password;
 
 class LoginController extends Controller
 {
-    // Menampilkan halaman login
-    public function showLoginForm()
-    {
-        return view('users.auth.login');
-    }
-public function login(Request $request)
+    // Menampilkan halaman login dan menyimpan halaman sebelumnya
+    public function showLoginForm(Request $request)
 {
-    $credentials = $request->validate([
-        'email' => ['required', 'email'],
-        'password' => ['required'],
-    ]);
-    $credentials['role'] = 'user';
-    if (Auth::attempt($credentials)) {
+    $redirect = $request->query('redirect');
 
-        $request->session()->regenerate();
+    if ($redirect) {
+        $host = parse_url($redirect, PHP_URL_HOST);
 
-        if (Auth::user()->role === 'admin') {
-            return redirect()->route('admin.dashboard');
+        if (
+            (str_starts_with($redirect, '/') && !str_starts_with($redirect, '//')) ||
+            $host === $request->getHost()
+        ) {
+            session(['url.intended' => $redirect]);
+        }
+    }
+
+    $urlIntended = session('url.intended', '');
+
+    $dariTransaksi = str_contains($urlIntended, '/order/')
+        || str_contains($urlIntended, '/keranjang');
+
+    return view('users.auth.login', compact('dariTransaksi'));
+}
+
+    // Login langsung (jika masih digunakan)
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required'],
+        ]);
+
+        $credentials['role'] = 'user';
+
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+
+            return redirect()->intended(route('home'));
         }
 
-        return redirect()->route('home');
+        return back()->withErrors([
+            'email' => 'Email atau password salah.',
+        ])->onlyInput('email');
     }
-
-    return back()->withErrors([
-        'email' => 'Email atau password salah.',
-    ])->onlyInput('email');
-}
 
     // Logout
     public function logout(Request $request)
@@ -49,121 +66,133 @@ public function login(Request $request)
         return redirect()->route('home');
     }
 
-public function checkEmail(Request $request)
-{
-    $request->validate([
-        'email' => ['required', 'email'],
-    ]);
-
-    $email = strtolower(trim($request->email));
-
-    $user = User::where('email', $email)->first();
-
-    // Tolak email admin
-    if ($user && $user->role === 'admin') {
-        return back()
-            ->withErrors([
-                'email' => 'Email ini tidak dapat digunakan untuk login pengguna.'
-            ])
-            ->withInput();
-    }
-
-    // Bersihkan session sebelumnya
-    session()->forget([
-        'login_email',
-        'register_email',
-        'register_password',
-        'password_mode',
-    ]);
-
-    // Jika email sudah terdaftar
-    if ($user) {
-        session([
-            'login_email' => $email,
-            'password_mode' => 'login',
-        ]);
-    }
-
-    // Jika email belum terdaftar
-    else {
-        session([
-            'register_email' => $email,
-            'password_mode' => 'register',
-        ]);
-    }
-
-    return redirect()->route('login.password');
-}
-
-public function processPassword(Request $request)
-{
-    $mode = session('password_mode');
-
-    if (!in_array($mode, ['login', 'register'])) {
-        return redirect()->route('login');
-    }
-
-    // MODE LOGIN
-    if ($mode === 'login') {
-        $validated = $request->validate([
-            'password' => ['required', 'string'],
+    // Memeriksa email pada tahap pertama
+    public function checkEmail(Request $request)
+    {
+        $request->validate([
+            'email' => ['required', 'email'],
         ]);
 
-        if (Auth::attempt([
-            'email' => session('login_email'),
-            'password' => $validated['password'],
-            'role' => 'user',
-        ])) {
-            $request->session()->regenerate();
+        $email = strtolower(trim($request->email));
 
-            session()->forget([
-                'login_email',
-                'password_mode',
-            ]);
+        $user = User::where('email', $email)->first();
 
-            return redirect()->route('home');
+        // Tolak email admin
+        if ($user && $user->role === 'admin') {
+            return back()
+                ->withErrors([
+                    'email' => 'Email ini tidak dapat digunakan untuk login pengguna.'
+                ])
+                ->withInput();
         }
 
-        return back()->withErrors([
-            'password' => 'Password yang kamu masukkan salah.',
+        // Bersihkan session login/register sebelumnya
+        // Jangan hapus url.intended karena masih dibutuhkan
+        session()->forget([
+            'login_email',
+            'register_email',
+            'register_password',
+            'password_mode',
         ]);
+
+        // Jika email sudah terdaftar
+        if ($user) {
+            session([
+                'login_email' => $email,
+                'password_mode' => 'login',
+            ]);
+        }
+
+        // Jika email belum terdaftar
+        else {
+            session([
+                'register_email' => $email,
+                'password_mode' => 'register',
+            ]);
+        }
+
+        return redirect()->route('login.password');
     }
 
-    // MODE REGISTER
-    $validated = $request->validate([
-        'password' => [
-            'required',
-            'confirmed',
-            Password::min(8)->mixedCase()->numbers(),
-        ],
-    ], [
-        'password.confirmed' => 'Konfirmasi password tidak cocok.',
-    ]);
+    // Memproses password pada tahap kedua
+    public function processPassword(Request $request)
+    {
+        $mode = session('password_mode');
 
-    session([
-        'register_password' => Hash::make($validated['password']),
-    ]);
+        if (!in_array($mode, ['login', 'register'])) {
+            return redirect()->route('login');
+        }
 
-    session()->forget('password_mode');
+        // =====================================
+        // MODE LOGIN
+        // =====================================
+        if ($mode === 'login') {
+            $validated = $request->validate([
+                'password' => ['required', 'string'],
+            ]);
 
-    return redirect()->route('register.complete');
-}
-public function showPasswordForm()
-{
-    $mode = session('password_mode');
+            if (Auth::attempt([
+                'email' => session('login_email'),
+                'password' => $validated['password'],
+                'role' => 'user',
+            ])) {
+                $request->session()->regenerate();
 
-    if (!in_array($mode, ['login', 'register'])) {
-        return redirect()->route('login');
+                session()->forget([
+                    'login_email',
+                    'password_mode',
+                ]);
+
+                // Kembali ke halaman yang sebelumnya dituju
+                return redirect()
+                    ->intended(route('home'))
+                    ->with('success', 'Berhasil login.');
+            }
+
+            return back()->withErrors([
+                'password' => 'Password yang kamu masukkan salah.',
+            ]);
+        }
+
+        // =====================================
+        // MODE REGISTER
+        // =====================================
+        $validated = $request->validate([
+            'password' => [
+                'required',
+                'confirmed',
+                Password::min(8)->mixedCase()->numbers(),
+            ],
+        ], [
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+        ]);
+
+        session([
+            'register_password' => Hash::make($validated['password']),
+        ]);
+
+        session()->forget('password_mode');
+
+        return redirect()->route('register.complete');
     }
 
-    $email = $mode === 'login'
-        ? session('login_email')
-        : session('register_email');
+    // Menampilkan halaman password
+    public function showPasswordForm()
+    {
+        $mode = session('password_mode');
 
-    if (!$email) {
-        return redirect()->route('login');
+        if (!in_array($mode, ['login', 'register'])) {
+            return redirect()->route('login');
+        }
+
+        $email = $mode === 'login'
+            ? session('login_email')
+            : session('register_email');
+
+        if (!$email) {
+            return redirect()->route('login');
+        }
+
+        return view('users.auth.register-password', compact('email', 'mode'));
     }
-
-    return view('users.auth.register-password', compact('email', 'mode'));
-}
 }

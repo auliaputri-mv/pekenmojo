@@ -11,6 +11,7 @@
 </head>
 <body>
 
+
     <main class="auth-container">
 
         {{-- FORM PANEL --}}
@@ -79,6 +80,7 @@
 
         {{-- BRAND PANEL --}}
         <section class="brand-panel">
+            
 
             <div class="brand-logo">
                 <img src="{{ asset('images/LOGOOO.png') }}" alt="Logo Peken Mojo">
@@ -95,10 +97,10 @@
                 </p>
             </div>
 
-            <a href="{{ route('home') }}" class="back-home">
+            
+<a href="{{ route('home') }}" class="back-home">
                 Kembali ke Beranda <span>↗</span>
             </a>
-
         </section>
 
     </main>

@@ -526,3 +526,29 @@ body {
     font-size: 12px;
     margin-top: 5px;
 }
+
+.login-warning {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0 0 16px;
+    text-align: center;
+    font-family: 'Outfit', sans-serif;
+    color: #c62828;
+}
+
+.login-warning strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    color: #c62828;
+}
+
+.login-warning p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #c62828;
+}

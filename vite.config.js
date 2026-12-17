@@ -11,6 +11,7 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.js',
                 'resources/css/admin-login.css',
+                'resources/css/login.css',
             ],
             refresh: true,
             fonts: [

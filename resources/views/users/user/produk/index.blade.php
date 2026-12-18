@@ -13,7 +13,7 @@
         <div class="kuliner-hero-content">
 
             <p class="kuliner-breadcrumb">
-                <a href="/">Beranda</a> / Kategori / Olahan Makanan
+                <a href="/">Beranda</a> 
             </p>
 
             <div class="kuliner-hero-title">

@@ -119,12 +119,7 @@
                 </a>
             </li>
 
-            <li>
-                <a class="dropdown-item" href="/pesan-saya">
-                    <i class="bi bi-chat-dots me-2"></i>
-                    Pesan Saya
-                </a>
-            </li>
+           
 
             <li>
                 <hr class="dropdown-divider">
